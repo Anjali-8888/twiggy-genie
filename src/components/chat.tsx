@@ -18,7 +18,10 @@ export function Chat() {
   const toolsDone = messages.flatMap(toolCallsIn).filter((call) => call.done).length;
 
   const end = useRef<HTMLDivElement>(null);
-  useEffect(() => end.current?.scrollIntoView({ block: "end" }), [messages]);
+  useEffect(() => {
+    // The braces matter: new browsers return a promise here, and React would call it as a clean-up function.
+    end.current?.scrollIntoView({ block: "end" });
+  }, [messages]);
 
   function send(text: string) {
     if (busy || !text.trim()) return;
