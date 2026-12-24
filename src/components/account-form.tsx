@@ -54,7 +54,7 @@ export function AccountForm({ mode, profile }: { mode: Mode; profile?: Profile }
       } else if (mode === "profile") {
         setMessage("Saved.");
       } else {
-        router.push("/profile");
+        router.push("/chat");
         router.refresh();
       }
     } catch {

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AccountForm } from "@/components/account-form";
 import { LogoutButton } from "@/components/logout-button";
 import { McpToken } from "@/components/mcp-token";
@@ -11,7 +12,7 @@ export default async function ProfilePage() {
         <h1 className="text-2xl font-semibold">Your profile</h1>
         <LogoutButton />
       </div>
-      <p className="mb-6 text-sm">{email}</p>
+      <p className="mb-6 text-sm">{email} · <Link href="/chat" className="underline">Back to chat</Link></p>
       <AccountForm mode="profile" profile={{ city, address, diet, allergens, budget }} />
       <McpToken />
     </main>
