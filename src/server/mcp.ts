@@ -73,7 +73,7 @@ export function createMcpServer(db: Db, user: CurrentUser) {
         "Search open restaurants in the user's city. Returns only dishes that fit their diet and allergens. " +
         "hidden_for_safety counts matching dishes that were left out because they do not.",
       inputSchema: {
-        query: z.string().optional().describe("Words in the dish or restaurant name, like 'paneer biryani'"),
+        query: z.string().optional().describe("Words in the dish or restaurant name, like 'paneer biryani'. Leave out diet and allergy words, which are applied automatically"),
         cuisine: z
           .string()
           .optional()

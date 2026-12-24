@@ -10,7 +10,8 @@
     "test": "vitest run",
     "typecheck": "next typegen && tsc --noEmit",
     "db:generate": "drizzle-kit generate",
-    "db:setup": "tsx --env-file=.env scripts/db-setup.ts"
+    "db:setup": "tsx --env-file=.env scripts/db-setup.ts",
+    "evals": "tsx --env-file=.env evals/run.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.149",

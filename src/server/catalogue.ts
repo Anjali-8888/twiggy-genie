@@ -51,14 +51,16 @@ export async function searchRestaurants(db: Db, user: CurrentUser, filters: Sear
     .where(and(eq(restaurants.city, user.city), eq(restaurants.isOpen, true)))
     .orderBy(dishes.id);
 
-  const words = (filters.query ?? "").toLowerCase().split(/\s+/).filter(Boolean);
+  const words = (filters.query ?? "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
   let hiddenForSafety = 0;
 
   const matches = rows.flatMap(({ dish, restaurant }) => {
     const eta = etaMinutes(dish.prepMinutes, restaurant, user);
     const text = `${dish.name} ${restaurant.name} ${restaurant.cuisine}`.toLowerCase();
 
-    if (!words.every((word) => text.includes(word))) return [];
+    // Match from the start of a word, so that "food" does not find every seafood dish.
+    const textWords = text.split(/[^a-z0-9]+/);
+    if (!words.every((word) => textWords.some((other) => other.startsWith(word)))) return [];
     if (filters.cuisine && restaurant.cuisine.toLowerCase() !== filters.cuisine.toLowerCase()) return [];
     if (filters.veg && dish.vegType !== "veg") return [];
     if (filters.min_spice !== undefined && dish.spiceLevel < filters.min_spice) return [];

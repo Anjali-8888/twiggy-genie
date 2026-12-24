@@ -60,3 +60,12 @@ it("leaves out closed restaurants", async () => {
   const open = await searchRestaurants(ctx.db, user, { query: "Spice Junction 13" });
   expect(open.restaurants.map((r) => r.id)).toEqual(["R013"]);
 });
+
+it("matches whole words from their start", async () => {
+  const anyone = { ...user, diet: "nonveg" as const, allergens: [] };
+  // "food" means Street Food. It used to match every Seafood dish too.
+  const found = await searchRestaurants(ctx.db, anyone, { query: "food" });
+  expect(new Set(found.restaurants.map((r) => r.cuisine))).toEqual(new Set(["Street Food"]));
+  const start = await searchRestaurants(ctx.db, anyone, { query: "pane" });
+  expect(start.restaurants.length).toBeGreaterThan(0);
+});
