@@ -64,6 +64,8 @@ it("offers every required tool with typed input and output", async () => {
     ]),
   );
   for (const tool of tools) expect(tool.outputSchema?.properties).toBeTruthy();
+  // Some AI apps reject a list of types, like "type": ["string", "null"].
+  expect(JSON.stringify(tools)).not.toContain('"type":[');
 });
 
 it("orders from search to cancel", async () => {
