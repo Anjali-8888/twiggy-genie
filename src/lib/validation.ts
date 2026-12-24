@@ -21,3 +21,22 @@ export const loginSchema = z.object({ email, password: z.string().min(1, "Enter 
 export type ProfileInput = z.output<typeof profileSchema>;
 export type SignupInput = z.output<typeof signupSchema>;
 export type LoginInput = z.output<typeof loginSchema>;
+
+// Web addresses carry text, so numbers and booleans are converted here.
+export const searchSchema = z.object({
+  query: z.string().max(100).optional(),
+  cuisine: z.string().max(50).optional(),
+  veg: z.stringbool().optional(),
+  max_price: z.coerce.number().positive().optional(),
+  min_rating: z.coerce.number().min(0).max(5).optional(),
+  max_eta_minutes: z.coerce.number().positive().optional(),
+  min_spice: z.coerce.number().int().min(0).max(5).optional(),
+});
+
+// The cart code checks the allowed range, so the limit is written only once.
+export const cartItemSchema = z.object({ dish_id: z.string(), quantity: z.number() });
+
+export const placeOrderSchema = z.object({
+  confirmation_id: z.string(),
+  confirm_over_limit: z.boolean().default(false),
+});

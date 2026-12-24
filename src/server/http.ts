@@ -1,7 +1,8 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getDb } from "@/db";
-import { issueToken, SESSION_SECONDS, userFromToken } from "./auth";
+import { type CurrentUser, issueToken, SESSION_SECONDS, userFromToken } from "./auth";
+import { AppError } from "./errors";
 
 export const SESSION_COOKIE = "session";
 
@@ -29,4 +30,24 @@ export async function sessionResponse(userId: string, status = 200) {
     path: "/",
   });
   return response;
+}
+
+/**
+ * Wraps a private API route: checks the login, sends the result as JSON,
+ * and turns broken rules (AppError) into clear error responses.
+ */
+export function withUser<Context>(
+  handler: (request: NextRequest, user: CurrentUser, context: Context) => Promise<unknown>,
+) {
+  return async (request: NextRequest, context: Context) => {
+    const user = await sessionUser(request);
+    if (!user) return errorResponse(401, "Please log in.");
+    try {
+      const result = await handler(request, user, context);
+      return result instanceof Response ? result : NextResponse.json(result);
+    } catch (error) {
+      if (!(error instanceof AppError)) throw error;
+      return NextResponse.json({ error: error.message, code: error.code }, { status: error.status });
+    }
+  };
 }
