@@ -3,12 +3,13 @@ import { and, eq, gt } from "drizzle-orm";
 import type { Db } from "@/db";
 import { tokens, users } from "@/db/schema";
 import { CITY_CENTRES } from "@/lib/constants";
-import type { LoginInput, ProfileInput, SignupInput } from "@/lib/validation";
+import type { EvalProfile, LoginInput, ProfileInput, SignupInput } from "@/lib/validation";
 import { hashPassword, verifyPassword } from "./password";
 
 type TokenKind = (typeof tokens.$inferSelect)["kind"];
 
 export const SESSION_SECONDS = 7 * 24 * 60 * 60;
+const MCP_TOKEN_SECONDS = 30 * 24 * 60 * 60;
 
 // Everything about a user except the password hash, which never leaves this file.
 const publicUser = {
@@ -86,4 +87,19 @@ export async function updateProfile(db: Db, userId: string, profile: ProfileInpu
     .where(eq(users.id, userId))
     .returning(publicUser);
   return user;
+}
+
+/** Gives the user a new MCP token. Any older one stops working. */
+export async function replaceMcpToken(db: Db, userId: string) {
+  await db.delete(tokens).where(and(eq(tokens.userId, userId), eq(tokens.kind, "mcp")));
+  return issueToken(db, userId, "mcp", MCP_TOKEN_SECONDS);
+}
+
+/** A fresh user for automated tests. It has no email or password, so nobody can log in as it. */
+export async function createEvalUser(db: Db, profile: EvalProfile) {
+  const [user] = await db
+    .insert(users)
+    .values({ ...profile, ...CITY_CENTRES[profile.city], address: `Test address, ${profile.city}` })
+    .returning({ id: users.id });
+  return replaceMcpToken(db, user.id);
 }

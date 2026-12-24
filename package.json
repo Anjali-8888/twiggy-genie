@@ -13,6 +13,7 @@
     "db:setup": "tsx --env-file=.env scripts/db-setup.ts"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@neondatabase/serverless": "^1.2.2",
     "drizzle-orm": "^0.45.4",
     "next": "16.5.3",

@@ -39,6 +39,7 @@ export type SearchFilters = {
   min_rating?: number;
   max_eta_minutes?: number;
   min_spice?: number;
+  max_spice?: number;
 };
 
 /** Open restaurants in the user's city, with only the dishes this user can eat. */
@@ -61,6 +62,7 @@ export async function searchRestaurants(db: Db, user: CurrentUser, filters: Sear
     if (filters.cuisine && restaurant.cuisine.toLowerCase() !== filters.cuisine.toLowerCase()) return [];
     if (filters.veg && dish.vegType !== "veg") return [];
     if (filters.min_spice !== undefined && dish.spiceLevel < filters.min_spice) return [];
+    if (filters.max_spice !== undefined && dish.spiceLevel > filters.max_spice) return [];
     if (filters.max_price !== undefined && dish.price > filters.max_price) return [];
     if (filters.min_rating !== undefined && restaurant.rating < filters.min_rating) return [];
     if (filters.max_eta_minutes !== undefined && eta > filters.max_eta_minutes) return [];

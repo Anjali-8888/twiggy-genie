@@ -1,5 +1,6 @@
 import { AccountForm } from "@/components/account-form";
 import { LogoutButton } from "@/components/logout-button";
+import { McpToken } from "@/components/mcp-token";
 import { requireUser } from "@/server/current-user";
 
 export default async function ProfilePage() {
@@ -12,6 +13,7 @@ export default async function ProfilePage() {
       </div>
       <p className="mb-6 text-sm">{email}</p>
       <AccountForm mode="profile" profile={{ city, address, diet, allergens, budget }} />
+      <McpToken />
     </main>
   );
 }

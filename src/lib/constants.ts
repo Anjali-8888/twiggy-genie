@@ -4,6 +4,17 @@ export const VEG_TYPES = ["veg", "egg", "nonveg"] as const;
 // The exact allergen tags used in data/dishes.json.
 export const ALLERGENS = ["gluten", "dairy", "peanut", "tree_nut", "soy", "egg", "shellfish"] as const;
 
+// Other words people use for the same allergens.
+export const ALLERGEN_ALIASES: Record<string, (typeof ALLERGENS)[number]> = {
+  peanuts: "peanut",
+  tree_nuts: "tree_nut",
+  milk: "dairy",
+  lactose: "dairy",
+  wheat: "gluten",
+  soya: "soy",
+  eggs: "egg",
+};
+
 export type City = (typeof CITIES)[number];
 export type Diet = (typeof DIETS)[number];
 
