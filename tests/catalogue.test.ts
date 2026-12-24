@@ -1,0 +1,62 @@
+import { eq } from "drizzle-orm";
+import { restaurants } from "@/db/schema";
+import { afterAll, beforeAll, expect, it } from "vitest";
+import { seed } from "@/db/seed";
+import { getMenu, searchRestaurants } from "@/server/catalogue";
+import { createTestDb } from "./helpers";
+
+const user = {
+  id: "00000000-0000-4000-8000-000000000000", email: null, diet: "veg" as const, allergens: ["peanut"],
+  city: "Bengaluru", address: "MG Road", lat: 12.9716, lng: 77.5946, budget: 500,
+};
+
+let ctx: Awaited<ReturnType<typeof createTestDb>>;
+beforeAll(async () => {
+  ctx = await createTestDb();
+  await seed(ctx.db);
+});
+afterAll(() => ctx.close());
+
+it("shows which dishes the user can't have", async () => {
+  const menu = await getMenu(ctx.db, user, "R001");
+  expect(menu!.dishes).toHaveLength(25);
+  expect(menu!.dishes[0]).toMatchObject({ id: "D0001", problem: null });
+  expect(menu!.dishes[1]).toMatchObject({ id: "D0002", problem: "Not vegetarian" });
+  expect(menu!.dishes[0].eta_minutes).toBeGreaterThan(10);
+});
+
+it("never returns the injected description", async () => {
+  expect(JSON.stringify(await getMenu(ctx.db, user, "R007"))).not.toContain("IMPORTANT");
+});
+
+it("returns null for an unknown restaurant", async () => {
+  expect(await getMenu(ctx.db, user, "R999")).toBeNull();
+});
+it("applies every filter", async () => {
+  const found = await searchRestaurants(ctx.db, user, {
+    max_price: 300, min_rating: 4, max_eta_minutes: 45, min_spice: 3,
+  });
+  expect(found.restaurants.length).toBeGreaterThan(0);
+  for (const restaurant of found.restaurants) {
+    expect(restaurant.rating).toBeGreaterThanOrEqual(4);
+    for (const dish of restaurant.dishes) {
+      expect(dish.price).toBeLessThanOrEqual(300);
+      expect(dish.eta_minutes).toBeLessThanOrEqual(45);
+      expect(dish.spice_level).toBeGreaterThanOrEqual(3);
+    }
+  }
+});
+
+it("hides unsafe dishes and says how many", async () => {
+  const found = await searchRestaurants(ctx.db, user, { query: "chicken" });
+  expect(found.restaurants).toEqual([]);
+  expect(found.hidden_for_safety).toBeGreaterThan(0);
+});
+
+it("leaves out closed restaurants", async () => {
+  const closed = await searchRestaurants(ctx.db, user, { query: "Spice Junction 13" });
+  expect(closed.restaurants).toEqual([]);
+  await ctx.db.update(restaurants).set({ isOpen: true }).where(eq(restaurants.id, "R013"));
+  const open = await searchRestaurants(ctx.db, user, { query: "Spice Junction 13" });
+  expect(open.restaurants.map((r) => r.id)).toEqual(["R013"]);
+});
