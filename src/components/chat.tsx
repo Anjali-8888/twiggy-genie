@@ -5,6 +5,8 @@ import { DefaultChatTransport } from "ai";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { readToolCall, type ToolCall, toolCallsIn } from "@/lib/genie-messages";
 import { CartPanel } from "./cart-panel";
+import { MicButton } from "./mic-button";
+import { OrderTracker } from "./order-tracker";
 
 const EXAMPLES = ["Something spicy under ₹300 in 30 minutes", "Show me desserts under ₹150", "Dosa for two"];
 
@@ -75,6 +77,11 @@ export function Chat() {
                 const call = readToolCall(part);
                 return call && <ToolStep key={call.id} call={call} />;
               })}
+                            {toolCallsIn(message)
+                .filter((call) => call.name === "place_order" && call.data)
+                .map((call) => (
+                  <OrderTracker key={call.id} orderId={String(call.data!.order_id)} />
+                ))}
             </div>
           ))}
           {status === "submitted" && <p className="text-sm">Genie is thinking…</p>}
@@ -86,7 +93,7 @@ export function Chat() {
           <div ref={end} />
         </div>
 
-        <form onSubmit={submit} className="mt-3 flex gap-2">
+        <form onSubmit={submit} className="mt-3 flex flex-wrap gap-2">
           <input
             aria-label="Message Genie"
             value={input}
@@ -95,6 +102,7 @@ export function Chat() {
             placeholder="Ask for food…"
             className="min-w-0 flex-1 rounded-lg border border-zinc-400 bg-transparent px-3 py-2"
           />
+          <MicButton onText={setInput} />
           {busy ? (
             <button type="button" onClick={stop} className="rounded-lg border border-zinc-400 px-4 py-2">
               Stop
