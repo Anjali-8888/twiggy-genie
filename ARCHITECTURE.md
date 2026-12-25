@@ -36,7 +36,9 @@ flowchart TD
 | Search, cart, orders | `src/server/catalogue.ts`, `cart.ts`, `orders.ts` |
 | Login and tokens | `src/server/auth.ts`, `password.ts` |
 | Live tracking | `src/app/api/orders/[id]/events/route.ts`, `src/components/order-tracker.tsx` |
-| Voice input | `src/components/mic-button.tsx` |
+| Memory from past orders | `src/server/memory.ts` |
+| Hinglish | `src/lib/hinglish.ts` for replies, `src/lib/approval.ts` for "haan" and "haan lekin" |
+| Voice in and out | `src/components/mic-button.tsx`, `src/components/read-aloud.tsx` |
 | Tables | `src/db/schema.ts` |
 | Evals | `evals/` |
 
@@ -62,6 +64,10 @@ sequenceDiagram
     Tools->>Db: check again, then save the order
     Genie-->>User: Order placed
 ```
+
+## Memory from past orders
+
+Before each reply, code reads the user's last 20 orders, leaves out cancelled ones, and finds the 3 dishes ordered most. Dishes the user can't order now are dropped: a new allergy or diet, another city, or a closed restaurant. The list is added to Genie's instructions, so a vague message gets "Your usual Mysore Masala Dosa from Chaat Hub 1?". The preview and the yes are still needed. A new user gets no extra instructions.
 
 ## Live tracking
 
@@ -128,7 +134,9 @@ This part is in the prompt, not in code, so it can vary between runs. The evals 
 | MCP keeps nothing between requests | Any server can answer any request | The token is looked up on every call |
 | Order status is worked out from the time the order was placed | No background job is needed | It is a simulation, not a real delivery |
 | Live tracking uses SSE, not WebSocket | Updates only go from the server to the page, and the browser reconnects by itself | The server checks the database every 2 seconds for each open order |
-| Voice uses the browser's own speech recognition | Free, and no extra key | Does not work in every browser |
+| Memory is counted from orders each time, not saved separately | Always up to date, and nothing extra is stored | One more database query for every message |
+| Hinglish is found with a list of common Hindi words | Simple, free, and it can't change English chats | A message with none of those words gets an English reply |
+| Voice uses the browser's own speech features | Free, and no extra key | Does not work in every browser |
 | Delivery time uses the city centre, not the typed address | No paid map service is needed | The time is only an estimate |
 | Filtering in search happens in app code | Rules are easy to read and test | It loads all open dishes of the city. Fine for 3,000 dishes, too slow for millions |
 | Chat history stays in the browser | Simple, and nothing extra is stored | A page reload clears the chat. A user could edit their own history, but the id must still be theirs and match their cart |

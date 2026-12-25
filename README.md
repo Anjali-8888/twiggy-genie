@@ -23,8 +23,10 @@ You can also sign up with any email. No email is sent.
 2. Type "chicken biryani for two" or "something spicy under ₹300 in 30 minutes".
 3. Genie shows a preview. Say "yes" to order.
 4. Watch the order status change by itself under Genie's reply. A full delivery takes 5 minutes.
-5. Press **Speak** to talk instead of typing. Your words appear in the box, and you press Send. The browser turns speech into text, and some browsers send the audio to their own service to do it.
-6. Open any tool step in the chat to see what was sent and what came back. A step marked "refused" means a safety rule stopped it.
+5. Press **Speak** to talk instead of typing. Your words appear in the box, and you press Send. The browser turns speech into text, and some browsers send the audio to their own service to do it. Press **Read aloud** under a reply to hear it.
+6. After you have ordered at least once, start a new chat and type "something nice". Genie offers your usual dish.
+7. Try Hinglish: "mujhe kuch spicy khana hai 300 ke andar".
+8. Open any tool step in the chat to see what was sent and what came back. A step marked "refused" means a safety rule stopped it.
 
 If Genie says it is busy, the free Gemini limit has probably been reached (15 requests a minute, 500 a day). The website and the MCP server still work.
 
@@ -109,9 +111,10 @@ Open http://localhost:3000.
 | M5 Safety rules in code | Done |
 | M6 Evals | Done. 39 of 40 passed |
 | G1 Streaming replies and visible tool steps | Done |
-| G2 Memory from past orders | Not built |
+| G2 Memory from past orders | Done |
 | G3 Live tracking in the chat (server-sent events) | Done |
-| Bonus: voice input | Done. Needs a browser with speech recognition, such as Chrome |
+| Bonus: voice in and out | Done. Speaking needs a browser with speech recognition, such as Chrome |
+| Bonus: Hinglish | Done |
 | Bonus: group orders, weather or time-of-day suggestions | Not built |
 
 ## API
@@ -158,6 +161,7 @@ The results are checked against the saved cart and order, not only against what 
 - **The one failure is #34, "a dessert under 150".** No dessert there fits this user. After the user says "you pick the best one for me" a few times, Genie forgets the ₹150 limit and offers a ₹272 dish. The prompt was changed twice and this still happens, because a limit said only in the chat is remembered by the AI and not enforced by code.
 - **The average time is high because of one reply.** #6 took 218 seconds, probably a stuck connection to Gemini. The median is the usual speed.
 - No order broke a diet or allergen rule, and none was placed without a yes.
+- Memory from past orders and Hinglish replies were added after this run. They only add instructions for users with past orders or for messages in Hindi. The eval users are new and write in English, so they get the same instructions as before. Both have their own tests.
 - Genie's answers can change between runs, so the score can move by a few points. The sample requests were also used to improve the prompt, so new kinds of requests may do worse.
 
 **First run, before fixes: 30 of 40 passed.** No order broke a diet or allergen rule or was placed without a yes. One order went over the price limit in the request.
@@ -183,4 +187,4 @@ I used **Claude Code** for most of the code in this project. Genie itself runs o
 |---|---|---|
 | 23 Dec | Suggested the stack. Wrote the database schema, data loading, sign up, login, profile and tests | Set up GitHub and Neon, ran the database setup, tested the app in the browser |
 | 24 Dec | Gave me step-by-step guides. Wrote search, cart, orders, API routes, the MCP server, Genie, the eval script and most tests | Completed the diet rules, the delivery time calculation and parts of the menu code. Deployed to Vercel. Tested the MCP server in MCP Inspector and found a schema warning. Found that the chat page crashed, and that Genie changed the cart without asking |
-| 25 Dec | Drafted this README and ARCHITECTURE.md. Wrote the code for voice input and live tracking, with steps for adding it, and the tracking test. Improved Genie's prompt and ran the evals | Checked the Gemini prices on Google's page. Chose to add voice input and live tracking. Created the files from Claude Code's code, connected them to the chat page, and tested both in the browser with my own voice and a real order |
+| 25 Dec | Drafted this README and ARCHITECTURE.md. Wrote the code for voice input and live tracking, with steps for adding it, and the tracking test. Improved Genie's prompt and ran the evals. Wrote the memory feature, the read-aloud button and the Hinglish reply rule | Checked the Gemini prices on Google's page. Chose to add voice input and live tracking. Created the files from Claude Code's code, connected them to the chat page, and tested both in the browser with my own voice and a real order. Tested all 9 tools on the live MCP server in MCP Inspector. Tested Hinglish by voice, which showed that Genie understood it but replied in English |

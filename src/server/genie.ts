@@ -5,8 +5,11 @@ import { convertToModelMessages, isStepCount, type LanguageModel, streamText, ty
 import { z } from "zod";
 import type { Db } from "@/db";
 import { findApproval } from "@/lib/approval";
+import { textOf } from "@/lib/genie-messages";
+import { languageNote } from "@/lib/hinglish";
 import type { CurrentUser } from "./auth";
 import { createMcpServer } from "./mcp";
+import { memoryNote, usualDishes } from "./memory";
 
 export const GENIE_MODEL = process.env.GENIE_MODEL ?? "gemini-3.5-flash-lite";
 const MAX_STEPS = 12;
@@ -85,7 +88,7 @@ export async function runGenie({
 
   return streamText({
     model,
-    instructions: instructions(user),
+    instructions: instructions(user) + memoryNote(await usualDishes(db, user)) + languageNote(textOf(messages.at(-1)!)),
     messages: await convertToModelMessages(messages, { tools }),
     tools,
     toolCallConcurrency: 1, // "remove this, then add that" must run in order

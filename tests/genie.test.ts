@@ -64,11 +64,11 @@ async function turn(user: CurrentUser, history: UIMessage[], text: string, ...ca
 const lastCall = (messages: UIMessage[]) => toolCallsIn(messages.at(-1)!).at(-1)!;
 
 describe("saysYes", () => {
-  it.each(["yes", "Yes please", "ok", "haan kar do", "Go ahead!", "confirm"])("accepts %s", (text) => {
+  it.each(["yes", "Yes please", "ok", "haan kar do", "haa", "haa kar dooh", "haanji", "ji haan", "kr do", "theek hai", "Go ahead!", "confirm"])("accepts %s", (text) => {
     expect(saysYes(text)).toBe(true);
   });
   it.each([
-    "no", "yes but make it two", "yes, how long will it take?", "ok remove the dosa", "haan lekin ek hi",
+    "no", "yes but make it two", "yes, how long will it take?", "ok remove the dosa", "haan lekin ek hi", "haan do kar do", "haa ek aur", "haan sirf ek", "hatao", "hard to say",
     "don't order", "yesterday's order", "order something spicy", "",
   ])("does not accept %s", (text) => {
     expect(saysYes(text)).toBe(false);

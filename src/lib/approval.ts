@@ -1,11 +1,12 @@
 import type { UIMessage } from "ai";
 import { textOf, toolCallsIn } from "./genie-messages";
 
+// People spell "haan" in many ways: ha, haa, han, haan, haanji. "ha+n*" covers them.
 const YES =
-  /^(yes|yeah|yep|yup|ok|okay|sure|confirm|confirmed|go ahead|place it|place the order|order it|do it|haan|han|ha|ji|theek hai|thik hai|kar do|kardo)\b/;
+  /^(yes|yeah|yep|yup|ok|okay|sure|confirm|confirmed|go ahead|place it|place the order|order it|do it|ha+n*(ji)?|ji|bilkul|the+k hai|thi+k hai|ka?r ?do+)\b/;
 // "Yes, but make it two" asks for a change, so it is not a yes to this preview.
 const NOT_JUST_YES =
-  /\?|\b(no|not|don't|dont|but|instead|wait|change|add|remove|swap|without|make|cancel|nahi|nahin|mat|lekin|ruko)\b/;
+  /\?|\b(no|not|don't|dont|but|instead|wait|change|add|remove|swap|without|make|cancel|nahi|nahin|mat|lekin|magar|par|ruko|aur|sirf|hatao|badlo|do kar|ek hi)\b/;
 
 export function saysYes(text: string) {
   const clean = text.trim().toLowerCase().replaceAll("’", "'");

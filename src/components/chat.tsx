@@ -3,10 +3,11 @@
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import { type FormEvent, useEffect, useRef, useState } from "react";
-import { readToolCall, type ToolCall, toolCallsIn } from "@/lib/genie-messages";
+import { readToolCall, textOf, type ToolCall, toolCallsIn } from "@/lib/genie-messages";
 import { CartPanel } from "./cart-panel";
 import { MicButton } from "./mic-button";
 import { OrderTracker } from "./order-tracker";
+import { ReadAloud } from "./read-aloud";
 
 const EXAMPLES = ["Something spicy under ₹300 in 30 minutes", "Show me desserts under ₹150", "Dosa for two"];
 
@@ -77,11 +78,14 @@ export function Chat() {
                 const call = readToolCall(part);
                 return call && <ToolStep key={call.id} call={call} />;
               })}
-                            {toolCallsIn(message)
+              {toolCallsIn(message)
                 .filter((call) => call.name === "place_order" && call.data)
                 .map((call) => (
                   <OrderTracker key={call.id} orderId={String(call.data!.order_id)} />
                 ))}
+              {message.role === "assistant" && textOf(message) && !(busy && message === messages.at(-1)) && (
+                <ReadAloud text={textOf(message)} />
+              )}
             </div>
           ))}
           {status === "submitted" && <p className="text-sm">Genie is thinking…</p>}

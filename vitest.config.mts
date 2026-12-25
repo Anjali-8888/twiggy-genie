@@ -3,5 +3,6 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
-  test: { include: ["tests/**/*.test.ts"], hookTimeout: 30_000 },
+  // Most test files start their own in-memory database, which is slow when many start at once.
+  test: { include: ["tests/**/*.test.ts"], maxWorkers: 4, hookTimeout: 120_000 },
 });
