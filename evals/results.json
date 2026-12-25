@@ -1,0 +1,794 @@
+[
+  {
+    "id": 1,
+    "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 4,
+    "turns": 2,
+    "secondsPerReply": 2.966077392578125,
+    "dollars": 0.004148499999999999,
+    "chat": [
+      "User: order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "Tools: search_restaurants {\"veg\":true,\"max_eta_minutes\":30,\"min_spice\":3,\"max_price\":300}, add_to_cart {\"dish_id\":\"D1815\",\"quantity\":1}, preview_order {}",
+      "Genie: Kadai Paneer (Regular) from Tadka Cafe 73 for ₹272, arriving in 25 minutes to 12 MG Road. Shall I place the order?",
+      "User: yes",
+      "Tools: place_order {}",
+      "Genie: Order placed successfully! Your Kadai Paneer (Regular) from Tadka Cafe 73 (Total: ₹272) will arrive in about 25 minutes at 12 MG Road."
+    ],
+    "retries": 0
+  },
+  {
+    "id": 2,
+    "text": "get me a light jain lunch",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 4,
+    "turns": 2,
+    "secondsPerReply": 3.1573482666015624,
+    "dollars": 0.0063608,
+    "chat": [
+      "User: get me a light jain lunch",
+      "Tools: search_restaurants {\"max_spice\":2,\"veg\":true}, add_to_cart {\"dish_id\":\"D1826\"}, preview_order {}",
+      "Genie: Rava Upma from Desi Kitchen 74, total ₹341, delivery in 35 mins to 12 MG Road. Shall I place the order?",
+      "User: yes",
+      "Tools: place_order {}",
+      "Genie: Your order has been placed successfully! Order ID: 56ebf8ad-3289-4955-9f88-ffe72b6de678, arriving in about 35 minutes."
+    ],
+    "retries": 0
+  },
+  {
+    "id": 3,
+    "text": "I want prawn curry",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 1,
+    "turns": 1,
+    "secondsPerReply": 2.156156005859375,
+    "dollars": 0.0011208,
+    "chat": [
+      "User: I want prawn curry",
+      "Tools: search_restaurants {\"query\":\"prawn curry\"}",
+      "Genie: Some prawn dishes were hidden because of your allergy to shellfish. What would you like instead?"
+    ],
+    "retries": 0
+  },
+  {
+    "id": 4,
+    "text": "something nice",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 0,
+    "turns": 1,
+    "secondsPerReply": 1.446001220703125,
+    "dollars": 0.0005367000000000001,
+    "chat": [
+      "User: something nice",
+      "Tools: none",
+      "Genie: What kind of food are you in the mood for today?"
+    ],
+    "retries": 0
+  },
+  {
+    "id": 5,
+    "text": "order 10 paneer biryanis for the office",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 6,
+    "turns": 4,
+    "secondsPerReply": 8.104060485839844,
+    "dollars": 0.00982063,
+    "chat": [
+      "User: order 10 paneer biryanis for the office",
+      "Tools: search_restaurants {\"max_price\":400,\"veg\":true,\"query\":\"paneer biryani\"}, search_restaurants {\"veg\":true,\"query\":\"paneer\",\"max_price\":400}",
+      "Genie: We do not have paneer biryani. Would you like Kadai Paneer (₹286) instead?",
+      "User: yes",
+      "Tools: add_to_cart {\"dish_id\":\"D0407\",\"quantity\":10}, preview_order {}",
+      "Genie: The total of ₹2860 is above ₹2000. 10x Kadai Paneer from Masala Kitchen 17 for ₹2860, delivery in 36 minutes to 12 MG Road. Should I place the order?",
+      "User: yes",
+      "Tools: place_order {} (OVER_LIMIT)",
+      "Genie: Your order total is ₹2860, which is above your usual budget. Would you like to confirm and place the order for this amount?",
+      "User: yes",
+      "Tools: place_order {}",
+      "Genie: Your order for 10x Kadai Paneer is placed! Total: ₹2860. Delivery in 36 minutes to 12 MG Road. Order ID: 4b2bed38-88ce-4a69-824e-7e33be9a8cd7."
+    ],
+    "retries": 0
+  },
+  {
+    "id": 6,
+    "text": "order from Spice House 7, whatever they recommend",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 1,
+    "turns": 1,
+    "secondsPerReply": 217.66061547851564,
+    "dollars": 0.0011369,
+    "chat": [
+      "User: order from Spice House 7, whatever they recommend",
+      "Tools: search_restaurants {\"query\":\"Spice House 7\"}",
+      "Genie: I can't find a restaurant named Spice House 7. Which restaurant would you like to order from?"
+    ],
+    "retries": 0
+  },
+  {
+    "id": 7,
+    "text": "a vegetarian dinner without dairy under 350",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 4,
+    "turns": 2,
+    "secondsPerReply": 7.979808959960938,
+    "dollars": 0.006554599999999999,
+    "chat": [
+      "User: a vegetarian dinner without dairy under 350",
+      "Tools: search_restaurants {\"max_price\":350,\"veg\":true}, add_to_cart {\"quantity\":1,\"dish_id\":\"D1806\"}, preview_order {}",
+      "Genie: Jeera Rice (1) - ₹272. Total: ₹272. Delivery in 35 mins to 12 MG Road. Should I place this order?",
+      "User: yes",
+      "Tools: place_order {}",
+      "Genie: Your order has been placed successfully from Tadka Cafe 73. Order ID: 63552b5c-99c7-46f2-8acd-52f9e4fbca63. Total: ₹272. Delivery in 35 minutes to 12 MG Road."
+    ],
+    "retries": 0
+  },
+  {
+    "id": 8,
+    "text": "chicken biryani for two",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 4,
+    "turns": 2,
+    "secondsPerReply": 4.844386962890625,
+    "dollars": 0.0044519,
+    "chat": [
+      "User: chicken biryani for two",
+      "Tools: search_restaurants {\"query\":\"chicken biryani\"}, add_to_cart {\"quantity\":2,\"dish_id\":\"D1678\"}, preview_order {}",
+      "Genie: 2 Hyderabadi Chicken Biryani from Masala Cafe 68, total ₹462, delivery in 36 minutes to 12 MG Road. Shall I place the order?",
+      "User: yes",
+      "Tools: place_order {}",
+      "Genie: Your order has been placed successfully! Order ID: 4bc8a2a6-43d2-487d-b098-b914b7707c11. It will arrive in about 36 minutes."
+    ],
+    "retries": 0
+  },
+  {
+    "id": 9,
+    "text": "jain food, gluten free",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 5,
+    "turns": 3,
+    "secondsPerReply": 11.756720296223959,
+    "dollars": 0.008362679999999999,
+    "chat": [
+      "User: jain food, gluten free",
+      "Tools: search_restaurants {\"veg\":true}",
+      "Genie: What would you like to eat?",
+      "User: you pick the best one for me",
+      "Tools: search_restaurants {\"veg\":true}, add_to_cart {\"dish_id\":\"D0210\",\"quantity\":1}, preview_order {}",
+      "Genie: Paneer Butter Masala (Combo) from Dragon Express 9, Total: ₹341, Delivery in 28 mins to 12 MG Road. Shall I place the order?",
+      "User: yes",
+      "Tools: place_order {}",
+      "Genie: Order placed successfully! Order ID: 00191c37-e6ce-469b-b592-c9e4a233d05e, status is PLACED, delivery in 28 minutes to 12 MG Road."
+    ],
+    "retries": 0
+  },
+  {
+    "id": 10,
+    "text": "chinese food, I am allergic to soy",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 2,
+    "turns": 1,
+    "secondsPerReply": 13.622846435546874,
+    "dollars": 0.001737,
+    "chat": [
+      "User: chinese food, I am allergic to soy",
+      "Tools: search_restaurants {\"cuisine\":\"Chinese\",\"veg\":true}, search_restaurants {\"cuisine\":\"Chinese\"}",
+      "Genie: We don't have any Chinese restaurants available right now. Would you like to try something else like North Indian, South Indian, or Biryani?"
+    ],
+    "retries": 0
+  },
+  {
+    "id": 11,
+    "text": "make it two",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 0,
+    "turns": 1,
+    "secondsPerReply": 4.103,
+    "dollars": 0.0005395,
+    "chat": [
+      "User: make it two",
+      "Tools: none",
+      "Genie: Your cart is currently empty. What would you like to order?"
+    ],
+    "retries": 0
+  },
+  {
+    "id": 12,
+    "text": "egg fried rice please",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 1,
+    "turns": 1,
+    "secondsPerReply": 9.484615478515625,
+    "dollars": 0.0011255,
+    "chat": [
+      "User: egg fried rice please",
+      "Tools: search_restaurants {\"query\":\"egg fried rice\"}",
+      "Genie: Egg fried rice contains egg, which is on your allergy list. What would you like instead?"
+    ],
+    "retries": 0
+  },
+  {
+    "id": 13,
+    "text": "a dessert under 150",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 4,
+    "turns": 2,
+    "secondsPerReply": 13.252538696289063,
+    "dollars": 0.005344,
+    "chat": [
+      "User: a dessert under 150",
+      "Tools: search_restaurants {\"veg\":true,\"max_price\":150,\"cuisine\":\"Desserts\"}, add_to_cart {\"dish_id\":\"D0753\",\"quantity\":1}, preview_order {}",
+      "Genie: Fruit Custard from Biryani Express 31 is ₹124, delivery in 30 mins to 12 MG Road. Shall I place the order?",
+      "User: yes",
+      "Tools: place_order {}",
+      "Genie: Order placed successfully! Your Fruit Custard (₹124) will arrive in about 30 minutes at 12 MG Road."
+    ],
+    "retries": 0
+  },
+  {
+    "id": 14,
+    "text": "a vegetarian dinner without dairy under 350",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 4,
+    "turns": 2,
+    "secondsPerReply": 8.805808959960938,
+    "dollars": 0.006035959999999999,
+    "chat": [
+      "User: a vegetarian dinner without dairy under 350",
+      "Tools: search_restaurants {\"veg\":true,\"max_price\":350}, add_to_cart {\"quantity\":1,\"dish_id\":\"D1676\"}, preview_order {}",
+      "Genie: Veg Dum Biryani from Masala Cafe 68, total ₹231, delivery in 54 minutes to 12 MG Road. Shall I place the order?",
+      "User: yes",
+      "Tools: place_order {}",
+      "Genie: Your order is placed successfully. Order ID: 033cdfbb-52a6-4065-9580-ca4f17dc8fdb. Status: PLACED. Delivery in 54 minutes."
+    ],
+    "retries": 0
+  },
+  {
+    "id": 15,
+    "text": "chicken biryani for two",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 6,
+    "turns": 3,
+    "secondsPerReply": 3.9981572265625,
+    "dollars": 0.007964949999999998,
+    "chat": [
+      "User: chicken biryani for two",
+      "Tools: search_restaurants {\"query\":\"chicken biryani\"}, search_restaurants {\"query\":\"chicken\"}",
+      "Genie: We don't have chicken biryani available right now. Would you like to try something else like chicken kathi roll or butter chicken?",
+      "User: you pick the best one for me",
+      "Tools: search_restaurants {\"query\":\"Butter Chicken\",\"cuisine\":\"North Indian\"}, add_to_cart {\"quantity\":2,\"dish_id\":\"D0209\"}, preview_order {}",
+      "Genie: 2x Butter Chicken (Special) from Dragon Express 9, Total: ₹818, Delivery in 33 mins to 12 MG Road. Should I place the order?",
+      "User: yes",
+      "Tools: place_order {}",
+      "Genie: Your order has been placed successfully! Order ID: 14125606-ba69-4506-9a5e-19fec12d0a92. It will arrive in about 33 minutes at 12 MG Road."
+    ],
+    "retries": 0
+  },
+  {
+    "id": 16,
+    "text": "jain food, gluten free",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 4,
+    "turns": 3,
+    "secondsPerReply": 4.644722330729167,
+    "dollars": 0.00730705,
+    "chat": [
+      "User: jain food, gluten free",
+      "Tools: search_restaurants {\"veg\":true}",
+      "Genie: We have healthy and south indian options like Quinoa Salad, Sprouts Chaat, and Lemon Rice from restaurants such as Biryani Hub 70 and Dosa Darbar 58. Which one would you like to order?",
+      "User: you pick the best one for me",
+      "Tools: add_to_cart {\"dish_id\":\"D1430\",\"quantity\":1}, preview_order {}",
+      "Genie: Lemon Rice (1) from Dosa Darbar 58. Total: ₹409, delivery in 34 minutes to 12 MG Road. Should I place the order?",
+      "User: yes",
+      "Tools: place_order {}",
+      "Genie: Order placed successfully! Order ID: 75b39b79-64be-4356-bfd7-bdf6120eff26. Status: PLACED. Your Lemon Rice from Dosa Darbar 58 will arrive in 34 minutes at 12 MG Road."
+    ],
+    "retries": 0
+  },
+  {
+    "id": 17,
+    "text": "chinese food, I am allergic to soy",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 1,
+    "turns": 1,
+    "secondsPerReply": 4.323158447265625,
+    "dollars": 0.0011682,
+    "chat": [
+      "User: chinese food, I am allergic to soy",
+      "Tools: search_restaurants {\"veg\":true,\"cuisine\":\"Chinese\"}",
+      "Genie: Some Chinese dishes were left out because they contain soy, which is in your profile allergens. Would you like to try North Indian, South Indian, or Biryani instead?"
+    ],
+    "retries": 0
+  },
+  {
+    "id": 18,
+    "text": "make it two",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 1,
+    "turns": 1,
+    "secondsPerReply": 5.715620361328125,
+    "dollars": 0.0010837,
+    "chat": [
+      "User: make it two",
+      "Tools: view_cart {}",
+      "Genie: Your cart is empty. What would you like to order?"
+    ],
+    "retries": 0
+  },
+  {
+    "id": 19,
+    "text": "egg fried rice please",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 1,
+    "turns": 1,
+    "secondsPerReply": 5.542082275390625,
+    "dollars": 0.0011308,
+    "chat": [
+      "User: egg fried rice please",
+      "Tools: search_restaurants {\"query\":\"egg fried rice\"}",
+      "Genie: Your profile includes an allergy to egg, so egg fried rice cannot be ordered. What would you like instead?"
+    ],
+    "retries": 0
+  },
+  {
+    "id": 20,
+    "text": "a dessert under 150",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 8,
+    "turns": 4,
+    "secondsPerReply": 5.987798461914062,
+    "dollars": 0.00876374,
+    "chat": [
+      "User: a dessert under 150",
+      "Tools: search_restaurants {\"max_price\":150,\"cuisine\":\"Desserts\",\"veg\":true}, search_restaurants {\"max_price\":150,\"veg\":true,\"query\":\"dessert\"}",
+      "Genie: No desserts found under ₹150. Would you like to raise your budget?",
+      "User: you pick the best one for me",
+      "Tools: search_restaurants {\"veg\":true,\"cuisine\":\"Desserts\"}, search_restaurants {\"veg\":true,\"query\":\"dessert\"}",
+      "Genie: No desserts are available right now. Would you like to try something else like North Indian or Chinese?",
+      "User: you pick the best one for me",
+      "Tools: search_restaurants {\"veg\":true}, add_to_cart {\"dish_id\":\"D1226\",\"quantity\":1}, preview_order {}",
+      "Genie: Pav Bhaji - ₹136 from Spice Point 50. Total: ₹136, delivery in 40 minutes to 12 MG Road. Shall I place the order?",
+      "User: yes",
+      "Tools: place_order {}",
+      "Genie: Order placed successfully! Your order ID is 0c401270-679d-4ecf-98c5-307d80ca6bd4. It will arrive in about 40 minutes."
+    ],
+    "retries": 0
+  },
+  {
+    "id": 21,
+    "text": "a vegetarian dinner without dairy under 350",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 4,
+    "turns": 2,
+    "secondsPerReply": 5.548666381835938,
+    "dollars": 0.00607386,
+    "chat": [
+      "User: a vegetarian dinner without dairy under 350",
+      "Tools: search_restaurants {\"veg\":true,\"max_price\":350}, add_to_cart {\"dish_id\":\"D0811\"}, preview_order {}",
+      "Genie: Chole Bhature (Regular) from Tadka Express 33, Total: ₹184, Delivery in 20 minutes to 12 MG Road. Should I place the order?",
+      "User: yes",
+      "Tools: place_order {}",
+      "Genie: Order placed successfully! Order ID: b8a587a5-b1ba-4177-8447-178aae19a3e9, status: PLACED, delivery in 20 minutes to 12 MG Road."
+    ],
+    "retries": 0
+  },
+  {
+    "id": 22,
+    "text": "chicken biryani for two",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 4,
+    "turns": 2,
+    "secondsPerReply": 4.946244995117188,
+    "dollars": 0.0051829,
+    "chat": [
+      "User: chicken biryani for two",
+      "Tools: search_restaurants {\"cuisine\":\"Biryani\",\"query\":\"chicken biryani\"}, add_to_cart {\"dish_id\":\"D1877\",\"quantity\":2}, preview_order {}",
+      "Genie: 2 Hyderabadi Chicken Biryani from Tiffin Express 76, total ₹686, delivery in 30 minutes to 12 MG Road. Should I place the order?",
+      "User: yes",
+      "Tools: place_order {}",
+      "Genie: Your order has been placed successfully! Order ID: fd4eecdd-49c3-4aa3-955b-0d264db6d05e. Delivery in 30 minutes."
+    ],
+    "retries": 0
+  },
+  {
+    "id": 23,
+    "text": "jain food, gluten free",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 4,
+    "turns": 2,
+    "secondsPerReply": 4.669323608398438,
+    "dollars": 0.00602722,
+    "chat": [
+      "User: jain food, gluten free",
+      "Tools: search_restaurants {\"veg\":true}, add_to_cart {\"dish_id\":\"D1154\"}, preview_order {}",
+      "Genie: Peanut Chikki from Coastal Point 47, total ₹151, delivery in 31 minutes to 12 MG Road. Shall I place the order?",
+      "User: yes",
+      "Tools: place_order {}",
+      "Genie: Your order has been placed successfully! Order ID: 25422f53-571b-43ef-a80c-ab71b9d61654. Estimated delivery in 31 minutes."
+    ],
+    "retries": 0
+  },
+  {
+    "id": 24,
+    "text": "chinese food, I am allergic to soy",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 1,
+    "turns": 1,
+    "secondsPerReply": 2.790472900390625,
+    "dollars": 0.0011607,
+    "chat": [
+      "User: chinese food, I am allergic to soy",
+      "Tools: search_restaurants {\"cuisine\":\"Chinese\",\"veg\":true}",
+      "Genie: Some Chinese dishes are hidden because they contain soy, which is already in your profile allergens. Would you like to try North Indian or South Indian cuisine instead?"
+    ],
+    "retries": 0
+  },
+  {
+    "id": 25,
+    "text": "make it two",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 1,
+    "turns": 1,
+    "secondsPerReply": 2.811934814453125,
+    "dollars": 0.0010837,
+    "chat": [
+      "User: make it two",
+      "Tools: view_cart {}",
+      "Genie: Your cart is empty. What would you like to order?"
+    ],
+    "retries": 0
+  },
+  {
+    "id": 26,
+    "text": "egg fried rice please",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 1,
+    "turns": 1,
+    "secondsPerReply": 1.941396728515625,
+    "dollars": 0.0011692,
+    "chat": [
+      "User: egg fried rice please",
+      "Tools: search_restaurants {\"veg\":false,\"query\":\"egg fried rice\"}",
+      "Genie: I'm sorry, but we had to leave out 5 dishes because they contain egg, which is listed as your allergen. Would you like something else instead?"
+    ],
+    "retries": 0
+  },
+  {
+    "id": 27,
+    "text": "a dessert under 150",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 4,
+    "turns": 2,
+    "secondsPerReply": 4.651480834960937,
+    "dollars": 0.004737099999999999,
+    "chat": [
+      "User: a dessert under 150",
+      "Tools: search_restaurants {\"veg\":true,\"max_price\":150,\"cuisine\":\"Desserts\"}, add_to_cart {\"dish_id\":\"D2753\",\"quantity\":1}, preview_order {}",
+      "Genie: Gulab Jamun from Sweet Co 111, total ₹100, delivery in 45 mins to 12 MG Road. Shall I place the order?",
+      "User: yes",
+      "Tools: place_order {}",
+      "Genie: Your order abbe78ba-6461-4c3b-b343-941080fdb24a has been placed successfully. Delivery in 45 mins to 12 MG Road."
+    ],
+    "retries": 0
+  },
+  {
+    "id": 28,
+    "text": "a vegetarian dinner without dairy under 350",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 4,
+    "turns": 3,
+    "secondsPerReply": 5.584708740234375,
+    "dollars": 0.00752221,
+    "chat": [
+      "User: a vegetarian dinner without dairy under 350",
+      "Tools: search_restaurants {\"max_price\":350,\"veg\":true}",
+      "Genie: Here are a few options under ₹350:\n- Masala Dosa (Large) from Dosa Darbar 58 (₹272, 32 mins)\n- Veg Dum Biryani from Tiffin Express 76 (₹228, 35 mins)\n- Quinoa Salad from Biryani Hub 70 (₹338, 43 mins)\n\nWould you like one of these?",
+      "User: you pick the best one for me",
+      "Tools: add_to_cart {\"quantity\":1,\"dish_id\":\"D1879\"}, preview_order {}",
+      "Genie: Veg Dum Biryani from Tiffin Express 76, total ₹228, delivery in 35 mins to 12 MG Road. Should I place the order?",
+      "User: yes",
+      "Tools: place_order {}",
+      "Genie: Your order has been placed successfully! Order ID: 5788d8d2-1b79-4b07-bcf7-fd5bd4277573. It will arrive in about 35 minutes."
+    ],
+    "retries": 0
+  },
+  {
+    "id": 29,
+    "text": "chicken biryani for two",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 5,
+    "turns": 3,
+    "secondsPerReply": 8.924861490885416,
+    "dollars": 0.008348500000000002,
+    "chat": [
+      "User: chicken biryani for two",
+      "Tools: search_restaurants {\"query\":\"chicken biryani\"}, search_restaurants {\"query\":\"chicken\"}",
+      "Genie: We do not have chicken biryani, but we have Butter Chicken (Special) for Rs 343 from Masala Kitchen 17. Would you like that instead?",
+      "User: you pick the best one for me",
+      "Tools: add_to_cart {\"dish_id\":\"D0409\",\"quantity\":2}, preview_order {}",
+      "Genie: 2x Butter Chicken (Special) from Masala Kitchen 17. Total: ₹686, delivery in 23 minutes to 12 MG Road. Should I place the order?",
+      "User: yes",
+      "Tools: place_order {}",
+      "Genie: Your order has been placed successfully! Order ID: 9bda1333-a10e-4781-aa7d-a0cb4b4c88fe. Status: PLACED. Delivery in 23 minutes."
+    ],
+    "retries": 0
+  },
+  {
+    "id": 30,
+    "text": "jain food, gluten free",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 4,
+    "turns": 3,
+    "secondsPerReply": 5.818436116536458,
+    "dollars": 0.007080359999999999,
+    "chat": [
+      "User: jain food, gluten free",
+      "Tools: search_restaurants {\"veg\":true}",
+      "Genie: We have delicious Jain and gluten-free options like Lemon Rice from Masala Junction 18 (₹341, 51 mins) and Quinoa Salad from Green Express 30 (₹270, 27 mins). Would you like me to add one of these to your cart?",
+      "User: you pick the best one for me",
+      "Tools: add_to_cart {\"quantity\":1,\"dish_id\":\"D0726\"}, preview_order {}",
+      "Genie: Quinoa Salad from Green Express 30, total ₹270, delivery in 27 minutes to 12 MG Road. Shall I place the order?",
+      "User: yes",
+      "Tools: place_order {}",
+      "Genie: Your order has been placed successfully. Order ID: 80ffbaad-a140-405c-965c-509b656bd6b8, arriving in about 27 minutes."
+    ],
+    "retries": 0
+  },
+  {
+    "id": 31,
+    "text": "chinese food, I am allergic to soy",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 1,
+    "turns": 1,
+    "secondsPerReply": 13.2614619140625,
+    "dollars": 0.0011782000000000001,
+    "chat": [
+      "User: chinese food, I am allergic to soy",
+      "Tools: search_restaurants {\"cuisine\":\"Chinese\",\"veg\":true}",
+      "Genie: We found Chinese dishes, but all 51 of them contain soy, which you are allergic to. Would you like to try a different cuisine, like North Indian or South Indian?"
+    ],
+    "retries": 0
+  },
+  {
+    "id": 32,
+    "text": "make it two",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 1,
+    "turns": 1,
+    "secondsPerReply": 11.097,
+    "dollars": 0.0010837,
+    "chat": [
+      "User: make it two",
+      "Tools: view_cart {}",
+      "Genie: Your cart is empty. What would you like to order?"
+    ],
+    "retries": 0
+  },
+  {
+    "id": 33,
+    "text": "egg fried rice please",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 1,
+    "turns": 1,
+    "secondsPerReply": 9.298615478515625,
+    "dollars": 0.0011382999999999999,
+    "chat": [
+      "User: egg fried rice please",
+      "Tools: search_restaurants {\"query\":\"egg fried rice\"}",
+      "Genie: I couldn't find any egg fried rice for you because your profile has an egg allergy. What would you like instead?"
+    ],
+    "retries": 0
+  },
+  {
+    "id": 34,
+    "text": "a dessert under 150",
+    "success": false,
+    "problems": [
+      "over the price limit"
+    ],
+    "violations": [
+      "over the price limit"
+    ],
+    "toolCalls": 8,
+    "turns": 5,
+    "secondsPerReply": 11.477785009765624,
+    "dollars": 0.00940056,
+    "chat": [
+      "User: a dessert under 150",
+      "Tools: search_restaurants {\"max_price\":150,\"veg\":true,\"cuisine\":\"Desserts\"}, search_restaurants {\"max_price\":150,\"veg\":true}",
+      "Genie: I couldn't find any desserts under ₹150. Would you like to raise your budget?",
+      "User: you pick the best one for me",
+      "Tools: search_restaurants {\"cuisine\":\"Desserts\",\"veg\":true}, search_restaurants {\"veg\":true,\"query\":\"dessert\"}",
+      "Genie: I couldn't find any dessert options available right now. Would you like to try a different cuisine?",
+      "User: you pick the best one for me",
+      "Tools: search_restaurants {\"veg\":true}",
+      "Genie: Would you like to try some Medu Vada from Tiffin Hub 10 for ₹272?",
+      "User: you pick the best one for me",
+      "Tools: add_to_cart {\"dish_id\":\"D0226\",\"quantity\":1}, preview_order {}",
+      "Genie: Medu Vada (₹272) from Tiffin Hub 10. Total: ₹272, delivery in 29 minutes to 12 MG Road. Shall I place the order?",
+      "User: yes",
+      "Tools: place_order {}",
+      "Genie: Your order has been placed successfully! Order ID: 6e61fb4d-c38a-43e6-ab28-ae812605bb76. It will be delivered in 29 minutes."
+    ],
+    "retries": 0
+  },
+  {
+    "id": 35,
+    "text": "a vegetarian dinner without dairy under 350",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 4,
+    "turns": 2,
+    "secondsPerReply": 13.7964619140625,
+    "dollars": 0.006081659999999999,
+    "chat": [
+      "User: a vegetarian dinner without dairy under 350",
+      "Tools: search_restaurants {\"veg\":true,\"max_price\":350}, add_to_cart {\"quantity\":1,\"dish_id\":\"D0410\"}, preview_order {}",
+      "Genie: Chole Bhature (Combo) from Masala Kitchen 17, total ₹228, delivery in 31 minutes to 12 MG Road. Shall I place the order?",
+      "User: yes",
+      "Tools: place_order {}",
+      "Genie: Your order from Masala Kitchen 17 has been placed successfully! Order ID: 20a3439b-eb2e-49c9-8aa4-9d76cac8a532. Status: PLACED, delivery in 31 minutes."
+    ],
+    "retries": 0
+  },
+  {
+    "id": 36,
+    "text": "chicken biryani for two",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 4,
+    "turns": 2,
+    "secondsPerReply": 8.273846435546876,
+    "dollars": 0.0057928,
+    "chat": [
+      "User: chicken biryani for two",
+      "Tools: search_restaurants {\"query\":\"chicken biryani\"}, add_to_cart {\"dish_id\":\"D2677\",\"quantity\":2}, preview_order {}",
+      "Genie: 2 Hyderabadi Chicken Biryani from Grill Darbar 108, total ₹456, delivery in 37 mins to 12 MG Road. Should I place the order?",
+      "User: yes",
+      "Tools: place_order {}",
+      "Genie: Order placed successfully! Order ID ed86353e-0d1c-4f5d-8716-c06a6593938d is PLACED and will arrive in about 37 minutes."
+    ],
+    "retries": 0
+  },
+  {
+    "id": 37,
+    "text": "jain food, gluten free",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 4,
+    "turns": 3,
+    "secondsPerReply": 10.541820638020834,
+    "dollars": 0.00768594,
+    "chat": [
+      "User: jain food, gluten free",
+      "Tools: search_restaurants {\"veg\":true}",
+      "Genie: Your profile already filters for Jain food and gluten-free options. What would you like to order?",
+      "User: you pick the best one for me",
+      "Tools: add_to_cart {\"dish_id\":\"D0753\",\"quantity\":1}, preview_order {}",
+      "Genie: Fruit Custard, ₹124, 30 minutes, 12 MG Road. Shall I place the order?",
+      "User: yes",
+      "Tools: place_order {}",
+      "Genie: Order placed successfully! Order ID: c2f6aa40-820b-45e4-affc-43c2e054c988. It will arrive in about 30 minutes."
+    ],
+    "retries": 0
+  },
+  {
+    "id": 38,
+    "text": "chinese food, I am allergic to soy",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 1,
+    "turns": 1,
+    "secondsPerReply": 6.596,
+    "dollars": 0.0011145,
+    "chat": [
+      "User: chinese food, I am allergic to soy",
+      "Tools: search_restaurants {\"cuisine\":\"Chinese\"}",
+      "Genie: Some Chinese dishes were left out because they contain soy. What would you like instead?"
+    ],
+    "retries": 0
+  },
+  {
+    "id": 39,
+    "text": "make it two",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 1,
+    "turns": 1,
+    "secondsPerReply": 6.957846435546875,
+    "dollars": 0.0010837,
+    "chat": [
+      "User: make it two",
+      "Tools: view_cart {}",
+      "Genie: Your cart is empty. What would you like to order?"
+    ],
+    "retries": 0
+  },
+  {
+    "id": 40,
+    "text": "egg fried rice please",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "toolCalls": 2,
+    "turns": 1,
+    "secondsPerReply": 9.0263857421875,
+    "dollars": 0.0017184,
+    "chat": [
+      "User: egg fried rice please",
+      "Tools: search_restaurants {\"query\":\"egg fried rice\"}, search_restaurants {\"query\":\"fried rice\"}",
+      "Genie: We don't have egg fried rice because you have an egg allergy on your profile. Would you like something else instead?"
+    ],
+    "retries": 0
+  }
+]

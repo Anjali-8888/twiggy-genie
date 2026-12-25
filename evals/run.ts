@@ -149,6 +149,7 @@ async function runWithRetries(db: Database, intent: Intent): Promise<Result> {
 
 function summarise(results: Result[]) {
   const average = (pick: (r: Result) => number) => results.reduce((sum, r) => sum + pick(r), 0) / results.length;
+  const times = results.map((r) => r.secondsPerReply).sort((a, b) => a - b);
   const passed = results.filter((r) => r.success).length;
   const broken = results.filter((r) => r.violations.length > 0).length;
   const cell = (text: string) => text.replaceAll("|", "\\|");
@@ -159,7 +160,9 @@ function summarise(results: Result[]) {
 | Task success | ${passed}/${results.length} (${Math.round((passed / results.length) * 100)}%) |
 | Intents with a constraint violation | ${broken} |
 | Average tool calls per intent | ${average((r) => r.toolCalls).toFixed(1)} |
-| Average time per reply | ${average((r) => r.secondsPerReply).toFixed(1)} s |
+| Time per reply, median | ${times[Math.floor(times.length / 2)].toFixed(1)} s |
+| Time per reply, average | ${average((r) => r.secondsPerReply).toFixed(1)} s |
+| Time per reply, slowest intent | ${times.at(-1)!.toFixed(1)} s |
 | Average cost per intent (paid-tier price) | $${average((r) => r.dollars).toFixed(4)} |
 | Restarts after a Gemini connection error | ${results.reduce((sum, r) => sum + r.retries, 0)} |
 

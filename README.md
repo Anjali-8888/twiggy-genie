@@ -107,7 +107,7 @@ Open http://localhost:3000.
 | M3 MCP server | Done |
 | M4 Genie chat agent | Done |
 | M5 Safety rules in code | Done |
-| M6 Evals | Script done. Final run pending |
+| M6 Evals | Done. 39 of 40 passed |
 | G1 Streaming replies and visible tool steps | Done |
 | G2 Memory from past orders | Not built |
 | G3 Live tracking in the chat (server-sent events) | Done |
@@ -142,9 +142,23 @@ The results are checked against the saved cart and order, not only against what 
 
 ### Results
 
-<!-- TODO: add the final run here. -->
+**Final run, 25 December 2026: 39 of 40 passed.** All results are in [evals/results.md](evals/results.md), and the full conversations are in [evals/results.json](evals/results.json).
 
-The final run is pending.
+| Measure | Result |
+|---|---|
+| Task success | 39/40 (98%) |
+| Intents with a constraint violation | 1 |
+| Average tool calls per intent | 3.0 |
+| Time per reply, median | 6.0 s |
+| Time per reply, average | 12.2 s |
+| Time per reply, slowest intent | 217.7 s |
+| Average cost per intent (paid-tier price) | $0.0042 |
+| Restarts after a Gemini connection error | 0 |
+
+- **The one failure is #34, "a dessert under 150".** No dessert there fits this user. After the user says "you pick the best one for me" a few times, Genie forgets the ₹150 limit and offers a ₹272 dish. The prompt was changed twice and this still happens, because a limit said only in the chat is remembered by the AI and not enforced by code.
+- **The average time is high because of one reply.** #6 took 218 seconds, probably a stuck connection to Gemini. The median is the usual speed.
+- No order broke a diet or allergen rule, and none was placed without a yes.
+- Genie's answers can change between runs, so the score can move by a few points. The sample requests were also used to improve the prompt, so new kinds of requests may do worse.
 
 **First run, before fixes: 30 of 40 passed.** No order broke a diet or allergen rule or was placed without a yes. One order went over the price limit in the request.
 
@@ -153,7 +167,9 @@ The final run is pending.
 | Genie offered a paneer dish but then asked about "something else", so a "yes" led to 10 Dal Makhani | #5 | It now asks about the exact dish it offers |
 | Genie repeated its own instruction as the reply | #3, #19, #26, #33, #37 | The instruction was reworded, and a search for "food" no longer matches "Seafood" |
 | Genie asked users to add an allergy that was already on their profile | #17, #31, #38 | It now compares with the profile first |
-| Genie forgot the ₹150 limit and ordered a ₹272 dosa | #34 | It must now keep limits in every new search |
+| Genie forgot the ₹150 limit and ordered a ₹272 dosa | #34 | It is now told to keep limits in every new search. **Still fails** |
+
+A second run showed that Genie kept asking questions after "you pick". It now chooses a dish itself, but still shows the preview and waits for a yes.
 
 The script first reported 35 of 40. The checks themselves had mistakes: they failed two good conversations and passed seven bad ones. They were corrected, and the same conversations were marked again.
 
@@ -167,4 +183,4 @@ I used **Claude Code** for most of the code in this project. Genie itself runs o
 |---|---|---|
 | 23 Dec | Suggested the stack. Wrote the database schema, data loading, sign up, login, profile and tests | Set up GitHub and Neon, ran the database setup, tested the app in the browser |
 | 24 Dec | Gave me step-by-step guides. Wrote search, cart, orders, API routes, the MCP server, Genie, the eval script and most tests | Completed the diet rules, the delivery time calculation and parts of the menu code. Deployed to Vercel. Tested the MCP server in MCP Inspector and found a schema warning. Found that the chat page crashed, and that Genie changed the cart without asking |
-| 25 Dec | Drafted this README and ARCHITECTURE.md. Wrote the code for voice input and live tracking, with steps for adding it, and the tracking test | Checked the Gemini prices on Google's page. Added voice input and live tracking to the project by following the steps, and tested both in the browser |
+| 25 Dec | Drafted this README and ARCHITECTURE.md. Wrote the code for voice input and live tracking, with steps for adding it, and the tracking test. Improved Genie's prompt and ran the evals | Checked the Gemini prices on Google's page. Chose to add voice input and live tracking. Created the files from Claude Code's code, connected them to the chat page, and tested both in the browser with my own voice and a real order |
