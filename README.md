@@ -42,6 +42,8 @@ curl -X POST https://twiggy-genie-eta-eight.vercel.app/api/eval/token \
 
 Response: `{"token":"..."}`
 
+Other spellings such as "Non-Veg", "New Delhi" or "prawns" also work.
+
 - `diet`: `veg`, `jain`, `eggetarian` or `nonveg`
 - `allergens`: `gluten`, `dairy`, `peanut`, `tree_nut`, `soy`, `egg`, `shellfish`
 - `city`: Bengaluru, Mumbai, Delhi, Hyderabad, Chennai or Pune
@@ -109,7 +111,7 @@ Open http://localhost:3000.
 | M3 MCP server | Done |
 | M4 Genie chat agent | Done |
 | M5 Safety rules in code | Done |
-| M6 Evals | Done. 39 of 40 passed |
+| M6 Evals | Done. 38 of 40 passed |
 | G1 Streaming replies and visible tool steps | Done |
 | G2 Memory from past orders | Done |
 | G3 Live tracking in the chat (server-sent events) | Done |
@@ -139,30 +141,38 @@ All routes except sign up, login and `/api/eval/token` need a login.
 
 ## Evals
 
-`npm run evals` runs all 40 sample requests from `data/intents.json` through the real Genie, from the first message to the placed order. Each request gets a new user in an in-memory database, so the live data is not touched. A simple pretend user says "yes" to previews and "you pick the best one for me" when Genie lists options.
+`npm run evals` runs all 40 sample requests from `data/intents.json` through the real Genie. A request that can be met runs from the first message to the placed order. The others stop where Genie should stop: at a question, or at a refusal with an offer. Each request gets a new user in an in-memory database, so the live data is not touched. A simple pretend user says "yes" to previews and "you pick the best one for me" when Genie lists options.
 
 The results are checked against the saved cart and order, not only against what Genie says. The checks do not use the app's own diet and allergen function, so they can catch a mistake in it. A connection error is retried up to two times. A wrong answer is never retried.
 
 ### Results
 
-**Final run, 25 December 2026: 39 of 40 passed.** All results are in [evals/results.md](evals/results.md), and the full conversations are in [evals/results.json](evals/results.json).
+**Final run, 26 December 2026: 38 of 40 passed.** All results are in [evals/results.md](evals/results.md), and the full conversations are in [evals/results.json](evals/results.json).
 
 | Measure | Result |
 |---|---|
-| Task success | 39/40 (98%) |
+| Task success | 38/40 (95%) |
 | Intents with a constraint violation | 1 |
-| Average tool calls per intent | 3.0 |
-| Time per reply, median | 6.0 s |
-| Time per reply, average | 12.2 s |
-| Time per reply, slowest intent | 217.7 s |
-| Average cost per intent (paid-tier price) | $0.0042 |
-| Restarts after a Gemini connection error | 0 |
+| Average tool calls per intent | 3.1 |
+| Time per reply, median | 4.3 s |
+| Time per reply, average | 13.8 s |
+| Time per reply, slowest intent | 374.8 s |
+| Average cost per intent (paid-tier price) | $0.0044 |
+| Restarts after a Gemini connection error | 1 |
 
-- **The one failure is #34, "a dessert under 150".** No dessert there fits this user. After the user says "you pick the best one for me" a few times, Genie forgets the ₹150 limit and offers a ₹272 dish. The prompt was changed twice and this still happens, because a limit said only in the chat is remembered by the AI and not enforced by code.
-- **The average time is high because of one reply.** #6 took 218 seconds, probably a stuck connection to Gemini. The median is the usual speed.
+- **#34, "a dessert under 150", fails in every full run.** No dessert there fits this user. After the user says "you pick the best one for me" twice, Genie forgets the ₹150 limit and offers a ₹184 dish. The prompt was changed twice and this still happens, because a limit said only in the chat is remembered by the AI and not enforced by code.
+- **#32, "make it two" with an empty cart, failed on a strict check.** Genie replied "Please tell me what you would like to order two of!". The check looks for a question mark. The rule was not changed after seeing the result.
+- **The average time is high because of one reply.** #22 took 375 seconds while Gemini was overloaded. The median is the usual speed.
 - No order broke a diet or allergen rule, and none was placed without a yes.
-- Memory from past orders and Hinglish replies were added after this run. They only add instructions for users with past orders or for messages in Hindi. The eval users are new and write in English, so they get the same instructions as before. Both have their own tests.
+- 22 requests ended in an order. The others stopped at a question or a refusal, as they should.
 - Genie's answers can change between runs, so the score can move by a few points. The sample requests were also used to improve the prompt, so new kinds of requests may do worse.
+- Not covered by the evals: changing or swapping a dish, memory and Hinglish. These were tested by hand and with separate tests.
+
+| Full run | Passed | What changed before it |
+|---|---|---|
+| 24 Dec | 30 of 40 | First version |
+| 25 Dec | 39 of 40 | The fixes in the table below |
+| 26 Dec | 38 of 40 | Better search order, a stricter check for "yes", and the budget is told to AI apps |
 
 **First run, before fixes: 30 of 40 passed.** No order broke a diet or allergen rule or was placed without a yes. One order went over the price limit in the request.
 
@@ -181,10 +191,11 @@ Cost is worked out from the tokens used and Google's paid price for Gemini 3.5 F
 
 ## AI usage log
 
-I used **Claude Code** for the code in this project. Genie itself runs on **Gemini**.
+I used **Claude Code** for most of the code in this project. Genie itself runs on **Gemini**.
 
 | Date | What the AI did | What I did |
 |---|---|---|
 | 23 Dec | Wrote the database schema, data loading, sign up, login, profile and tests | Set up GitHub and Neon, ran the database setup, tested the app in the browser |
-| 24 Dec | Explained how to built each part. Wrote search, cart, orders, API routes, the MCP server, Genie, the eval script | Completed the diet rules, the delivery time calculation and parts of the menu code. Deployed to Vercel. Tested the MCP server in MCP Inspector and found a schema warning. Found that the chat page crashed, and that Genie changed the cart without asking |
+| 24 Dec | Explained how to build each part. Wrote search, cart, orders, API routes, the MCP server, Genie, the eval script and most tests | Completed the diet rules, the delivery time calculation and parts of the menu code. Deployed to Vercel. Tested the MCP server in MCP Inspector and found a schema warning. Found that the chat page crashed, and that Genie changed the cart without asking |
 | 25 Dec | Drafted this README and ARCHITECTURE.md. Wrote the code for voice input and live tracking, with steps for adding it, and the tracking test. Improved Genie's prompt and ran the evals. Wrote the memory feature, the read-aloud button and the Hinglish reply rule | Checked the Gemini prices on Google's page. Chose to add voice input and live tracking. Created the files from Claude Code's code, connected them to the chat page, and tested both in the browser with my own voice and a real order. Tested all 9 tools on the live MCP server in MCP Inspector. Tested Hinglish by voice, and found that Genie replied in English. After the fix, I checked that it replies in Hinglish |
+| 26 Dec | Checked the whole project against the brief and tested the live site. Found and fixed three problems: "ok never mind" counted as a yes, a search for dosa showed desserts, and other AI apps were not told the budget | Asked for the full check, chose to make the fixes, and updated this log |

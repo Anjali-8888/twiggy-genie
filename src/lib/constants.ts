@@ -13,7 +13,30 @@ export const ALLERGEN_ALIASES: Record<string, (typeof ALLERGENS)[number]> = {
   wheat: "gluten",
   soya: "soy",
   eggs: "egg",
+  groundnut: "peanut",
+  groundnuts: "peanut",
+  cashew: "tree_nut",
+  almond: "tree_nut",
+  soybean: "soy",
+  shrimp: "shellfish",
+  prawn: "shellfish",
+  prawns: "shellfish",
 };
+
+export const DIET_ALIASES: Record<string, (typeof DIETS)[number]> = {
+  vegetarian: "veg",
+  non_veg: "nonveg",
+  non_vegetarian: "nonveg",
+};
+
+export const CITY_ALIASES: Record<string, (typeof CITIES)[number]> = {
+  bangalore: "Bengaluru",
+  bombay: "Mumbai",
+  new_delhi: "Delhi",
+  madras: "Chennai",
+};
+
+export const SORTS = ["rating", "price", "eta"] as const;
 
 export type City = (typeof CITIES)[number];
 export type Diet = (typeof DIETS)[number];

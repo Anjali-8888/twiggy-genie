@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ALLERGEN_ALIASES, ALLERGENS, CITIES, DIETS } from "./constants";
+import { ALLERGEN_ALIASES, ALLERGENS, CITIES, CITY_ALIASES, DIET_ALIASES, DIETS, SORTS } from "./constants";
 
 export const profileSchema = z.object({
   city: z.enum(CITIES, "Choose a city"),
@@ -32,6 +32,7 @@ export const searchSchema = z.object({
   max_eta_minutes: z.coerce.number().positive().optional(),
   min_spice: z.coerce.number().int().min(0).max(5).optional(),
   max_spice: z.coerce.number().int().min(0).max(5).optional(),
+  sort: z.enum(SORTS).optional(),
 });
 
 // The cart code checks the allowed range, so the limit is written only once.
@@ -42,29 +43,34 @@ export const placeOrderSchema = z.object({
   confirm_over_limit: z.boolean().default(false),
 });
 
-/** "Tree nuts" -> "tree_nut". Unknown words are left as they are, so the check below rejects them. */
-function cleanAllergen(value: unknown) {
+/** "Tree nuts" -> "tree_nut". Unknown words are left as they are, so the checks below reject them. */
+function clean(value: unknown, aliases: Record<string, string>) {
   if (typeof value !== "string") return value;
   const word = value.trim().toLowerCase().replace(/[\s-]+/g, "_");
-  return ALLERGEN_ALIASES[word] ?? word;
+  return aliases[word] ?? word;
+}
+
+/** "nuts" could mean either kind, so it blocks both. */
+function cleanAllergens(value: unknown) {
+  if (!Array.isArray(value)) return value ?? [];
+  return value.flatMap((item) => {
+    const word = clean(item, ALLERGEN_ALIASES);
+    return word === "nuts" ? ["peanut", "tree_nut"] : [word];
+  });
 }
 
 function cleanCity(value: unknown) {
-  if (typeof value !== "string") return value;
-  const name = value.trim().toLowerCase();
-  return name === "bangalore" ? "Bengaluru" : (CITIES.find((city) => city.toLowerCase() === name) ?? value);
+  const name = clean(value, CITY_ALIASES);
+  return CITIES.find((city) => city.toLowerCase() === String(name).toLowerCase()) ?? value;
 }
 
 // The profile sent to POST /api/eval/token. An allergen we have no data for is refused,
 // because accepting it would promise a safety check we cannot do.
 export const evalProfileSchema = z.object({
-  diet: z.enum(DIETS),
-  allergens: z
-    .array(z.preprocess(cleanAllergen, z.enum(ALLERGENS)))
-    .default([])
-    .transform((list) => [...new Set(list)]),
+  diet: z.preprocess((value) => clean(value, DIET_ALIASES), z.enum(DIETS)),
+  allergens: z.preprocess(cleanAllergens, z.array(z.enum(ALLERGENS)).transform((list) => [...new Set(list)])),
   city: z.preprocess(cleanCity, z.enum(CITIES)),
-  budget: z.number().positive().transform(Math.floor).nullish().transform((budget) => budget ?? null),
+  budget: z.number().positive().max(1_000_000).transform(Math.floor).nullish().transform((budget) => budget ?? null),
 });
 
 export type EvalProfile = z.output<typeof evalProfileSchema>;

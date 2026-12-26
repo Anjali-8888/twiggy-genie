@@ -47,11 +47,10 @@ function checkCart(user: CurrentUser, rows: CartRow[]) {
 
 /** Why this total needs a second "yes", or null if one is enough. */
 function overLimitReason(user: CurrentUser, total: number) {
-  if (total > HIGH_VALUE) return `The total of ₹${total} is above ₹${HIGH_VALUE}.`;
-  if (user.budget !== null && total > user.budget) {
-    return `The total of ₹${total} is above the user's budget of ₹${user.budget}.`;
-  }
-  return null;
+  const limits = [];
+  if (total > HIGH_VALUE) limits.push(`₹${HIGH_VALUE}`);
+  if (user.budget !== null && total > user.budget) limits.push(`the user's budget of ₹${user.budget}`);
+  return limits.length > 0 ? `The total of ₹${total} is above ${limits.join(" and ")}.` : null;
 }
 
 export async function previewOrder(db: Db, user: CurrentUser) {

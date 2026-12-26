@@ -110,7 +110,7 @@ The AI's instructions ask it to behave well, but these rules are checked by code
 | Allergens and diet | One function, `dishProblem`, is used in search, in the menu, when adding to the cart, at preview and when placing the order. |
 | Closed restaurants | Left out of search and refused by the cart and the order. |
 | No order without a preview | `place_order` needs a confirmation id. It belongs to one user and one exact cart, works once and expires after 10 minutes. |
-| No order without a yes (Genie chat) | Genie's own `place_order` takes no input. Code reads the chat and finds the id only if the newest message is a plain yes to a preview. |
+| No order without a yes (Genie chat) | Genie's own `place_order` takes no input. Code reads the chat and finds the id only if the newest message is a plain yes to a preview. The whole message must be a yes: "ok never mind" and "yes, but make it two" are not. |
 | High amounts | Above ₹2,000, or above the user's budget, the first yes is refused and the user is asked again. |
 | Prompt injection | Some restaurant descriptions in the dataset contain instructions for AI. Descriptions are never sent to the AI. |
 | Other people's data | Every tool and route works only on the user who owns the token or session. |
@@ -138,6 +138,8 @@ This part is in the prompt, not in code, so it can vary between runs. The evals 
 | Hinglish is found with a list of common Hindi words | Simple, free, and it can't change English chats | A message with none of those words gets an English reply |
 | Voice uses the browser's own speech features | Free, and no extra key | Does not work in every browser |
 | Delivery time uses the city centre, not the typed address | No paid map service is needed | The time is only an estimate |
+| Search matches dish names first, and restaurant names only if no dish has that name | A dessert shop called "Dosa Junction" does not fill a search for dosa | Typing mistakes are not corrected |
+| Search returns at most 10 restaurants with 5 dishes each | Keeps the AI's input small and cheap | A `note` says when there are more, and `sort` helps to find the cheapest or fastest |
 | Filtering in search happens in app code | Rules are easy to read and test | It loads all open dishes of the city. Fine for 3,000 dishes, too slow for millions |
 | Chat history stays in the browser | Simple, and nothing extra is stored | A page reload clears the chat. A user could edit their own history, but the id must still be theirs and match their cart |
 | Gemini 3.5 Flash-Lite | Has a free tier | The free tier allows 15 requests a minute and 500 a day |
@@ -146,5 +148,6 @@ This part is in the prompt, not in code, so it can vary between runs. The evals 
 ## Known limits
 
 - **A second yes over MCP depends on the other AI app.** `place_order` has a `confirm_over_limit` field, and our server can't see whether the person really agreed. In Genie's own chat, code checks this.
+- **Orders from another city are possible with a dish id.** Search shows only the user's city, but the cart accepts any dish id, because the dataset asks for its ids to work in tests. The preview then shows a very long delivery time.
 - **Limits said only in the chat**, like "under ₹150", are remembered by the AI and not enforced by code. Diet, allergens, the budget in the profile and the ₹2,000 rule are enforced by code.
 - **Only the allergens on the profile are checked.** If someone mentions a new allergy in the chat, Genie asks them to add it to their profile first.

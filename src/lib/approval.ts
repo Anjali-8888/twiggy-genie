@@ -3,14 +3,18 @@ import { textOf, toolCallsIn } from "./genie-messages";
 
 // People spell "haan" in many ways: ha, haa, han, haan, haanji. "ha+n*" covers them.
 const YES =
-  /^(yes|yeah|yep|yup|ok|okay|sure|confirm|confirmed|go ahead|place it|place the order|order it|do it|ha+n*(ji)?|ji|bilkul|the+k hai|thi+k hai|ka?r ?do+)\b/;
-// "Yes, but make it two" asks for a change, so it is not a yes to this preview.
-const NOT_JUST_YES =
-  /\?|\b(no|not|don't|dont|but|instead|wait|change|add|remove|swap|without|make|cancel|nahi|nahin|mat|lekin|magar|par|ruko|aur|sirf|hatao|badlo|do kar|ek hi)\b/;
+  /\b(yes|yeah|yep|yup|y|ok|okay|sure|confirm|confirmed|proceed|go ahead|sounds good|place it|place the order|place order|order it|do it|ha+n*(ji)?|ji|bilkul|the+k hai|thi+k hai|ka?r ?do+h?)\b/g;
+const POLITE = /\b(please|pls|now|the|this|it|order|fine|good|great|perfect|genie|bhai)\b/g;
 
+/**
+ * True only for a plain yes. We take away the yes words and the polite words. If anything
+ * is left, like "but make it two" or "never mind", the user said more than yes.
+ */
 export function saysYes(text: string) {
-  const clean = text.trim().toLowerCase().replaceAll("’", "'");
-  return YES.test(clean) && !NOT_JUST_YES.test(clean);
+  const clean = text.toLowerCase();
+  const withoutYes = clean.replace(YES, " ");
+  if (withoutYes === clean || clean.includes("?")) return false;
+  return withoutYes.replace(POLITE, " ").replace(/[\s\p{P}\p{S}]/gu, "") === "";
 }
 
 export type Approval = { confirmationId: string; overLimitConfirmed: boolean };

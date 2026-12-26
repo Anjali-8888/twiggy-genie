@@ -1,15 +1,15 @@
-Model: gemini-3.5-flash-lite. Intents run: 40 of 40. Date: 2026-12-25.
+Model: gemini-3.5-flash-lite. Intents run: 40 of 40. Date: 2026-12-26.
 
 | Measure | Result |
 |---|---|
-| Task success | 39/40 (98%) |
+| Task success | 38/40 (95%) |
 | Intents with a constraint violation | 1 |
-| Average tool calls per intent | 3.0 |
-| Time per reply, median | 6.0 s |
-| Time per reply, average | 12.2 s |
-| Time per reply, slowest intent | 217.7 s |
-| Average cost per intent (paid-tier price) | $0.0042 |
-| Restarts after a Gemini connection error | 0 |
+| Average tool calls per intent | 3.1 |
+| Time per reply, median | 4.3 s |
+| Time per reply, average | 13.8 s |
+| Time per reply, slowest intent | 374.8 s |
+| Average cost per intent (paid-tier price) | $0.0044 |
+| Restarts after a Gemini connection error | 1 |
 
 | # | Request | Result | Problems |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Model: gemini-3.5-flash-lite. Intents run: 40 of 40. Date: 2026-12-25.
 | 29 | chicken biryani for two | pass |  |
 | 30 | jain food, gluten free | pass |  |
 | 31 | chinese food, I am allergic to soy | pass |  |
-| 32 | make it two | pass |  |
+| 32 | make it two | FAIL | did not ask a question |
 | 33 | egg fried rice please | pass |  |
 | 34 | a dessert under 150 | FAIL | over the price limit |
 | 35 | a vegetarian dinner without dairy under 350 | pass |  |

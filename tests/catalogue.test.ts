@@ -69,3 +69,21 @@ it("matches whole words from their start", async () => {
   const start = await searchRestaurants(ctx.db, anyone, { query: "pane" });
   expect(start.restaurants.length).toBeGreaterThan(0);
 });
+
+it("puts dish names before restaurant names", async () => {
+  // "Dosa Junction 7" is a dessert shop, so its sweets must not come up for "dosas".
+  const found = await searchRestaurants(ctx.db, user, { query: "dosas" });
+  const names = found.restaurants.flatMap((r) => r.dishes.map((d) => d.name));
+  expect(names.length).toBeGreaterThan(0);
+  expect(names.every((name) => name.includes("Dosa"))).toBe(true);
+  // Nothing in Bengaluru is called biryani, only two restaurants are.
+  expect((await searchRestaurants(ctx.db, user, { query: "biryani" })).note).toContain('No dish here is called "biryani"');
+});
+
+it("sorts by price and says when there is more", async () => {
+  const cheap = await searchRestaurants(ctx.db, user, { sort: "price" });
+  const all = await Promise.all(["South Indian", "Desserts", "Chinese"].map((cuisine) => searchRestaurants(ctx.db, user, { cuisine, sort: "price" })));
+  const first = (r: typeof cheap) => r.restaurants[0]?.dishes[0].price ?? Infinity;
+  expect(first(cheap)).toBeLessThanOrEqual(Math.min(...all.map(first)));
+  expect(cheap.note).toMatch(/^Showing \d+ of \d+ dishes/);
+});
