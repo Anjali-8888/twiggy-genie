@@ -181,10 +181,10 @@ Cost is worked out from the tokens used and Google's paid price for Gemini 3.5 F
 
 ## AI usage log
 
-I used **Claude Code** for most of the code in this project. Genie itself runs on **Gemini**.
+I used **Claude Code** for the code in this project. Genie itself runs on **Gemini**.
 
 | Date | What the AI did | What I did |
 |---|---|---|
-| 23 Dec | Suggested the stack. Wrote the database schema, data loading, sign up, login, profile and tests | Set up GitHub and Neon, ran the database setup, tested the app in the browser |
-| 24 Dec | Gave me step-by-step guides. Wrote search, cart, orders, API routes, the MCP server, Genie, the eval script and most tests | Completed the diet rules, the delivery time calculation and parts of the menu code. Deployed to Vercel. Tested the MCP server in MCP Inspector and found a schema warning. Found that the chat page crashed, and that Genie changed the cart without asking |
-| 25 Dec | Drafted this README and ARCHITECTURE.md. Wrote the code for voice input and live tracking, with steps for adding it, and the tracking test. Improved Genie's prompt and ran the evals. Wrote the memory feature, the read-aloud button and the Hinglish reply rule | Checked the Gemini prices on Google's page. Chose to add voice input and live tracking. Created the files from Claude Code's code, connected them to the chat page, and tested both in the browser with my own voice and a real order. Tested all 9 tools on the live MCP server in MCP Inspector. Tested Hinglish by voice, which showed that Genie understood it but replied in English |
+| 23 Dec | Wrote the database schema, data loading, sign up, login, profile and tests | Set up GitHub and Neon, ran the database setup, tested the app in the browser |
+| 24 Dec | Explained how to built each part. Wrote search, cart, orders, API routes, the MCP server, Genie, the eval script | Completed the diet rules, the delivery time calculation and parts of the menu code. Deployed to Vercel. Tested the MCP server in MCP Inspector and found a schema warning. Found that the chat page crashed, and that Genie changed the cart without asking |
+| 25 Dec | Drafted this README and ARCHITECTURE.md. Wrote the code for voice input and live tracking, with steps for adding it, and the tracking test. Improved Genie's prompt and ran the evals. Wrote the memory feature, the read-aloud button and the Hinglish reply rule | Checked the Gemini prices on Google's page. Chose to add voice input and live tracking. Created the files from Claude Code's code, connected them to the chat page, and tested both in the browser with my own voice and a real order. Tested all 9 tools on the live MCP server in MCP Inspector. Tested Hinglish by voice, and found that Genie replied in English. After the fix, I checked that it replies in Hinglish |
